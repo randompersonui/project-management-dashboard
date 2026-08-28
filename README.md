@@ -175,7 +175,8 @@ https://github.com/codingwithvignesh
 
 ### 📂 Project Repository
 
-https://github.com/codingwithvignesh/spendly-expense-tracker
+https://github.com/codingwithvignesh/project-management-dashboard
+
 
 ---
 
