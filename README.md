@@ -13,8 +13,6 @@ This project is part of my **150-Day Frontend Developer Challenge**. Day 8 focus
 ![Desktop Preview](./screenshots/desktop.png)
 
 
-> Add your screenshots to the `screenshots` folder using the filenames above.
-
 ---
 
 # ✨ Features
@@ -283,18 +281,6 @@ function formatDate(dateString) {
 
 ---
 
-# 📊 150-Day Frontend Challenge Progress
-
-| Day | Project | Main Topic | Status |
-|---|---|---|---|
-| ✅ Day 01 | Personal Profile Page | HTML Boilerplate | Completed |
-| ✅ Day 02 | Restaurant Menu | Headings & Paragraphs | Completed |
-| ✅ Day 03 | News Article | Text Formatting | Completed |
-| ✅ Day 04 | Wanderly | Links | Completed |
-| ✅ Day 05 | Photo Gallery | Images | Completed |
-| ✅ Day 06 | Chennai City Guide | Lists | Completed |
-| ✅ Day 07 | Student Academic Dashboard | Tables | Completed |
-| ✅ Day 08 | Spendly Expense Tracker | JavaScript DOM & State | Completed |
 
 ### Progress
 
