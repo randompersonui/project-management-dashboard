@@ -12,9 +12,6 @@ This project is part of my **150-Day Frontend Developer Challenge**. Day 8 focus
 
 ![Desktop Preview](./screenshots/desktop.png)
 
-### 📱 Mobile View
-
-![Mobile Preview](./screenshots/mobile.png)
 
 > Add your screenshots to the `screenshots` folder using the filenames above.
 
@@ -141,7 +138,7 @@ spendly-expense-tracker/
 │
 └── screenshots/
     ├── desktop.png
-    └── mobile.png
+    
 ```
 
 ---
@@ -191,7 +188,7 @@ Place your screenshots inside:
 ```text
 screenshots/
 ├── desktop.png
-└── mobile.png
+
 ```
 
 ---
@@ -337,9 +334,6 @@ https://vigneshux.netlify.app
 
 https://github.com/codingwithvignesh
 
-### 📂 Day 8 Repository
-
-https://github.com/codingwithvignesh/spendly-expense-tracker
 
 ---
 
