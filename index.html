@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Spendly personal expense tracker dashboard"
+    />
+
+    <title>Spendly — Expense Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">$</div>
+          <span>Spendly</span>
+        </div>
+
+        <nav class="navigation">
+          <p class="nav-label">MENU</p>
+
+          <button class="nav-item active" data-view="dashboard">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard</span>
+          </button>
+
+          <button class="nav-item" data-view="transactions">
+            <span class="nav-icon">↔</span>
+            <span>Transactions</span>
+          </button>
+
+          <button class="nav-item" data-view="income">
+            <span class="nav-icon">↗</span>
+            <span>Income</span>
+          </button>
+
+          <button class="nav-item" data-view="expenses">
+            <span class="nav-icon">↘</span>
+            <span>Expenses</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button class="nav-item">
+            <span class="nav-icon">⚙</span>
+            <span>Settings</span>
+          </button>
+
+          <div class="sidebar-divider"></div>
+
+          <div class="user-profile">
+            <div class="avatar">V</div>
+
+            <div>
+              <strong>Vignesh</strong>
+              <small>Personal account</small>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- =========================
+         MAIN
+    ========================== -->
+
+      <main class="main">
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+          <div class="search-wrapper">
+            <span class="search-icon">⌕</span>
+
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search transactions..."
+            />
+          </div>
+
+          <button class="add-button top-add" id="openModal">
+            <span>+</span>
+            Add transaction
+          </button>
+        </header>
+
+        <!-- CONTENT -->
+
+        <section class="content">
+          <!-- HEADER -->
+
+          <div class="page-header">
+            <div>
+              <p class="eyebrow" id="currentDate">MONTHLY OVERVIEW</p>
+
+              <h1>Good morning, Vignesh.</h1>
+
+              <p class="subtitle">Here's your financial overview.</p>
+            </div>
+
+            <button class="add-button mobile-add" id="openModalMobile">
+              + Add transaction
+            </button>
+          </div>
+
+          <!-- =========================
+             SUMMARY CARDS
+        ========================== -->
+
+          <div class="summary-grid">
+            <article class="summary-card balance-card">
+              <div class="card-label">
+                <span>Total balance</span>
+                <span class="card-symbol">$</span>
+              </div>
+
+              <strong id="totalBalance"> $0.00 </strong>
+
+              <small> Available balance </small>
+            </article>
+
+            <article class="summary-card">
+              <div class="card-label">
+                <span>Total income</span>
+                <span class="income-symbol">↗</span>
+              </div>
+
+              <strong id="totalIncome"> $0.00 </strong>
+
+              <small> Money received </small>
+            </article>
+
+            <article class="summary-card">
+              <div class="card-label">
+                <span>Total expenses</span>
+                <span class="expense-symbol">↘</span>
+              </div>
+
+              <strong id="totalExpenses"> $0.00 </strong>
+
+              <small> Money spent </small>
+            </article>
+
+            <article class="summary-card">
+              <div class="card-label">
+                <span>This month</span>
+                <span class="month-symbol">◷</span>
+              </div>
+
+              <strong id="monthlyExpenses"> $0.00 </strong>
+
+              <small> Current month spending </small>
+            </article>
+          </div>
+
+          <!-- =========================
+             DASHBOARD GRID
+        ========================== -->
+
+          <div class="dashboard-grid">
+            <!-- RECENT TRANSACTIONS -->
+
+            <section class="panel transactions-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Recent transactions</h2>
+                  <p>Your latest financial activity</p>
+                </div>
+
+                <button class="view-all" id="viewAll">View all</button>
+              </div>
+
+              <div class="transaction-list" id="transactionList">
+                <!-- JavaScript renders transactions -->
+              </div>
+            </section>
+
+            <!-- EXPENSE BREAKDOWN -->
+
+            <section class="panel categories-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Expense breakdown</h2>
+                  <p>Where your money goes</p>
+                </div>
+              </div>
+
+              <div class="category-list" id="categoryList">
+                <!-- JavaScript renders categories -->
+              </div>
+            </section>
+          </div>
+
+          <!-- =========================
+             ALL TRANSACTIONS
+        ========================== -->
+
+          <section class="panel all-transactions" id="allTransactionsSection">
+            <div class="panel-header">
+              <div>
+                <h2>Transactions</h2>
+                <p>Manage your financial activity</p>
+              </div>
+
+              <div class="filters">
+                <button class="filter active" data-filter="all">All</button>
+
+                <button class="filter" data-filter="income">Income</button>
+
+                <button class="filter" data-filter="expense">Expenses</button>
+              </div>
+            </div>
+
+            <div class="full-transaction-list" id="fullTransactionList"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <!-- =========================
+       ADD TRANSACTION MODAL
+  ========================== -->
+
+    <div class="modal-overlay" id="transactionModal">
+      <div class="modal">
+        <div class="modal-header">
+          <div>
+            <h2>Add transaction</h2>
+            <p>Record your income or expense.</p>
+          </div>
+
+          <button class="close-button" id="closeModal">×</button>
+        </div>
+
+        <form id="transactionForm">
+          <label>
+            Transaction name
+
+            <input
+              type="text"
+              id="transactionName"
+              placeholder="e.g. Groceries"
+              required
+            />
+          </label>
+
+          <div class="form-row">
+            <label>
+              Type
+
+              <select id="transactionType">
+                <option value="expense">Expense</option>
+
+                <option value="income">Income</option>
+              </select>
+            </label>
+
+            <label>
+              Amount
+
+              <input
+                type="number"
+                id="transactionAmount"
+                placeholder="0.00"
+                min="0.01"
+                step="0.01"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              Category
+
+              <select id="transactionCategory">
+                <option value="Food">Food</option>
+
+                <option value="Transport">Transport</option>
+
+                <option value="Shopping">Shopping</option>
+
+                <option value="Bills">Bills</option>
+
+                <option value="Entertainment">Entertainment</option>
+
+                <option value="Health">Health</option>
+
+                <option value="Salary">Salary</option>
+
+                <option value="Other">Other</option>
+              </select>
+            </label>
+
+            <label>
+              Date
+
+              <input type="date" id="transactionDate" required />
+            </label>
+          </div>
+
+          <label>
+            Note
+
+            <textarea
+              id="transactionNote"
+              placeholder="Add a note..."
+              rows="3"
+            ></textarea>
+          </label>
+
+          <div class="modal-actions">
+            <button type="button" class="cancel-button" id="cancelModal">
+              Cancel
+            </button>
+
+            <button type="submit" class="save-button">Add transaction</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
